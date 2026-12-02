@@ -17,17 +17,17 @@
     "websocket": "^1.0.35"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.4",
-    "@types/node": "^25.9.9",
+    "@biomejs/biome": "^2.6.9",
+    "@types/node": "^25.9.12",
     "@types/websocket": "^1.0.10",
-    "@vitest/coverage-v8": "^5.0.5",
+    "@vitest/coverage-v8": "^5.1.2",
     "c8": "^12.0.0",
-    "dotenv": "^18.0.9",
-    "tsdown": "^0.23.4",
+    "dotenv": "^18.0.10",
+    "tsdown": "^0.23.7",
     "tslib": "^2.9.1",
     "typescript": "^7.0.2",
-    "vite": "^8.3.5",
-    "vitest": "^5.0.5",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2",
     "zod": "^4.6.7"
   },
   "packageManager": "pnpm@12.9.1+sha512.06b055fff5cd20dc12781de173ced3310ce0951bf2ec620211a16045d5444d5c93a663210764ef29a653a610459ba0368f0e74f84d80c54723cf95aae7bc0d6d"
