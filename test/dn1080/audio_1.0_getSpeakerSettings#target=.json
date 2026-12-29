@@ -25,7 +25,7 @@
             "value": ""
           }
         ],
-        "currentValue": "",
+        "currentValue": "off",
         "isAvailable": true,
         "target": "inCeilingSpeakerMode",
         "title": "In-Ceiling Speaker Mode",
