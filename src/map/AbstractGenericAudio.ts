@@ -46,7 +46,7 @@ export abstract class AbstractGenericAudio extends AbstractApi {
 	public getPlayingContentInfo(output?: string) {
 		return getPlayingContentInfo(output, this.jsonFirstResultCall);
 	}
-	public getPlaybackModeSettings(target?: PlaybackTarget | undefined, uri?: string | undefined) {
+	public getPlaybackModeSettings(target?: PlaybackTarget, uri?: string) {
 		return getPlaybackModeSettings(target, uri, this.jsonFirstResultCall);
 	}
 	public getInterfaceInformation() {

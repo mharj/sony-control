@@ -1,5 +1,5 @@
-import type {JsonCallback} from '../../../lib/AbstractApi';
 import {PATH, VER} from '.';
+import type {JsonCallback} from '../../../lib/AbstractApi';
 
 interface IPlaybackModeCandidate {
 	isAvailable: boolean;

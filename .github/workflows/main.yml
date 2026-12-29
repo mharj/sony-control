@@ -11,12 +11,12 @@ permissions:
 
 env:
   # Setting an environment variable with the value of a configuration variable
-  PUBLISH_BRANCH: "refs/heads/main"
-  PACKAGE_NAME: "unknown"
-  PACKAGE_VERSION: "unknown"
-  PACKAGE_MANAGER: "npm"
-  PACKAGE_PRIVATE: "false"
-  NPM_VERSION: "unknown"
+  PUBLISH_BRANCH: 'refs/heads/main'
+  PACKAGE_NAME: 'unknown'
+  PACKAGE_VERSION: 'unknown'
+  PACKAGE_MANAGER: 'npm'
+  PACKAGE_PRIVATE: 'false'
+  NPM_VERSION: 'unknown'
   HAVE_VALIDATE_SCRIPT: false
   HAVE_LINT_SCRIPT: false
   HAVE_TEST_SCRIPT: false

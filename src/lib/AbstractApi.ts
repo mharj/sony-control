@@ -59,7 +59,9 @@ export abstract class AbstractApi {
 			version,
 		});
 		const headers = new Headers();
-		this.preFetch && (await this.preFetch(headers));
+		if (this.preFetch) {
+			await this.preFetch(headers);
+		}
 		headers.set('Content-type', 'application/json');
 		headers.set('Content-length', body.length.toString());
 		const response = await (await this.fetchClient(`${this.endpoint}/${path}`, {method: 'POST', headers, body})).json();
@@ -83,7 +85,9 @@ export abstract class AbstractApi {
 			version,
 		});
 		const headers = new Headers();
-		this.preFetch && (await this.preFetch(headers));
+		if (this.preFetch) {
+			await this.preFetch(headers);
+		}
 		headers.set('Content-type', 'application/json');
 		headers.set('Content-length', body.length.toString());
 		const response = await (await this.fetchClient(`${this.endpoint}/${path}`, {method: 'POST', headers, body})).json();

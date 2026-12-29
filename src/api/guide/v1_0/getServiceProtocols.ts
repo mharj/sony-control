@@ -1,5 +1,5 @@
-import type {JsonCallback} from '../../../lib/AbstractApi';
 import {PATH, VER} from '.';
+import type {JsonCallback} from '../../../lib/AbstractApi';
 
 export type ApiProtocol = 'xhrpost:jsonizer' | 'websocket:jsonizer';
 

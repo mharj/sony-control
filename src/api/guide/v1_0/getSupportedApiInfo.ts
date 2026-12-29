@@ -1,5 +1,5 @@
-import type {ApiService, JsonCallback} from '../../../lib/AbstractApi';
 import {PATH, VER} from '.';
+import type {ApiService, JsonCallback} from '../../../lib/AbstractApi';
 
 interface IApiNameVersions {
 	name: string;

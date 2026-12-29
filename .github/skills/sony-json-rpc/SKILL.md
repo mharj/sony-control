@@ -9,13 +9,14 @@ Reference docs: https://developer.sony.com/develop/audio-control-api/api-referen
 
 ## Architecture (3 layers)
 
-| Layer | Location | Role |
-|---|---|---|
-| Raw API function | `src/api/<service>/v<major>_<minor>/<method>.ts` | Pure function: builds a `JsonRpcArgs` and passes it to a `callback`. No state, no fetch. |
-| Device map | `src/map/AbstractGenericAudio.ts`, `src/map/SonyStrDn1080.ts` | Abstract classes extending `AbstractApi`. Bind each API function to the right version and inject `this.jsonFirstResultCall` / `this.jsonResultsCall`. |
-| User-facing device | `src/devices/GenericAudio.ts`, `src/devices/SonyStrDn1080.ts` | Concrete classes exported from `src/index.ts`. Only add helpers here (e.g. `setNightModeOn`), not raw API calls. |
+| Layer              | Location                                                      | Role                                                                                                                                                  |
+| ------------------ | ------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Raw API function   | `src/api/<service>/v<major>_<minor>/<method>.ts`              | Pure function: builds a `JsonRpcArgs` and passes it to a `callback`. No state, no fetch.                                                              |
+| Device map         | `src/map/AbstractGenericAudio.ts`, `src/map/SonyStrDn1080.ts` | Abstract classes extending `AbstractApi`. Bind each API function to the right version and inject `this.jsonFirstResultCall` / `this.jsonResultsCall`. |
+| User-facing device | `src/devices/GenericAudio.ts`, `src/devices/SonyStrDn1080.ts` | Concrete classes exported from `src/index.ts`. Only add helpers here (e.g. `setNightModeOn`), not raw API calls.                                      |
 
 Transport lives in `src/lib/AbstractApi.ts`. POSTs `{id, method, params, version}` to `${endpoint}/${path}`.
+
 - `jsonFirstResultCall` returns `response.result[0]` (most methods).
 - `jsonResultsCall` returns `response.results` (guide `getServiceProtocols`, `getMethodTypes`, etc. that reply with `results`).
 - JSON-RPC errors (`{error: [code, msg]}`) throw `AudioApiError` (`src/lib/error.ts`).
@@ -39,8 +40,8 @@ src/api/<service>/v1_1/<method>.ts    -> one method per file
 ## Template: raw API function
 
 ```ts
-import type {JsonCallback} from '../../../lib/AbstractApi';
 import {PATH, VER} from '.';
+import type {JsonCallback} from '../../../lib/AbstractApi';
 
 export interface IVolumeInformation {
 	maxVolume: number;
@@ -60,6 +61,7 @@ export function getVolumeInformation(output: string | undefined, callback: JsonC
 ```
 
 Rules:
+
 1. **`callback` is always the last parameter**, typed `JsonCallback<ReturnType>`. Never call `fetch` in API files.
 2. `method` is the exact Sony method name; `path: PATH`, `version: VER` come from the version folder's `index.ts`.
 3. `params` is always an array: `[]` (no args), `[{...}]` (one object, the common case), or `[string]` (e.g. `getMethodTypes` takes `[apiVersion]`).
@@ -98,7 +100,7 @@ Two styles exist; pick the one that fits:
 
 ```ts
 amp = new SonyStrDn1080(dn1080Env, {fetchClient: new MockFetch(mockOptions).fetch});
-apiTest = new ApiTester(dn1080Env, mockOptions);   // for calling raw API functions
+apiTest = new ApiTester(dn1080Env, mockOptions); // for calling raw API functions
 ```
 
 - `mockOptions = {storeDirectory: './test/dn1080', clone: true}`.
@@ -119,9 +121,7 @@ Add `test/typeValidate/<method>_<ver>.ts` exporting a zod schema typed against t
 import {z} from 'zod';
 import type {StorageListEntry} from '../../src/api/system/v1_2/getStorageList';
 
-export const getStorageList_1_2_schema: z.ZodType<StorageListEntry> = z
-	.object({ deviceName: z.string(), /* ... */ })
-	.strict();   // strict() surfaces undocumented extra fields
+export const getStorageList_1_2_schema: z.ZodType<StorageListEntry> = z.object({deviceName: z.string() /* ... */}).strict(); // strict() surfaces undocumented extra fields
 ```
 
 Use `.array()` at the call site when the method returns a list. Optional interface fields must be `.optional()` in the schema.
